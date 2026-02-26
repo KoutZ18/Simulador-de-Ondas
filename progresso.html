@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acompanhamento de Separação</title>
+  <link rel="stylesheet" href="assets/css/progresso.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header-shell">
+      <header class="topbar">
+        <div class="topbar-main">
+          <h1>Acompanhamento de Separação</h1>
+          <p class="subtitle">
+            Base inicial para acompanhar o quanto da onda já foi separado, usando a coluna J do relatório.
+          </p>
+        </div>
+        <span class="brand-chip">
+          <img class="brand-logo" src="image/ADO.png" alt="ADO - Analise e Desenvolvimento Operacional" />
+        </span>
+      </header>
+
+      <div class="toolbar">
+        <a class="btn btn-secondary" href="index.html">Voltar para Simulador</a>
+        <a class="btn btn-secondary" href="metricas.html">Métricas de SKU</a>
+        <button class="btn btn-secondary" id="btnImportar">Importar Relatório XLS/XLSX</button>
+        <input type="file" id="inputPlanilha" accept=".xls,.xlsx,.csv" style="display:none" />
+      </div>
+    </div>
+    <p class="status-note" id="statusImportacao">Nenhum relatório importado.</p>
+
+    <section class="panel">
+      <h2>Progresso Geral da Onda</h2>
+      <div id="kpisGerais" class="kpi-grid"></div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Andamento da separação</span>
+          <span id="percentualTexto">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="barraGeral" class="progress-bar"></div>
+        </div>
+      </div>
+      <div class="legend">
+        <strong>Fonte dos dados:</strong> endereço pela coluna F e separado pela coluna J.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Progresso por Mezanino</h2>
+      <p class="section-title">MZ1 - MZ4</p>
+      <div id="cardsMZ" class="mz-grid"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script type="module" src="assets/js/progresso.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Métricas de SKU e Ruas</title>
+  <link rel="stylesheet" href="assets/css/metricas.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header-shell">
+      <header class="topbar">
+        <div class="topbar-main">
+          <h1 id="pageTitle">Métricas de SKUs da Onda</h1>
+          <p class="subtitle">
+            Visão dos SKUs com mais coletas, tipo de item por mezanino e distribuição de itens por rua.
+          </p>
+        </div>
+        <span class="brand-chip">
+          <img class="brand-logo" src="image/ADO.png" alt="ADO - Analise e Desenvolvimento Operacional" />
+        </span>
+      </header>
+
+      <div class="toolbar">
+        <a class="btn btn-secondary" href="index.html">Voltar para Simulador</a>
+        <a class="btn btn-secondary" href="progresso.html">Acompanhamento de Separação</a>
+        <button class="btn btn-secondary" id="btnImportar">Importar Relatório XLS/XLSX</button>
+        <input type="file" id="inputPlanilha" accept=".xls,.xlsx,.csv" style="display:none" />
+      </div>
+    </div>
+    <p class="status-note" id="statusImportacao">Nenhum relatório importado.</p>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Resumo da Onda</h2>
+        <p>Consolidado geral com foco em coleta e variedade.</p>
+      </div>
+      <div id="kpisGerais" class="kpi-grid"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Top SKUs por Itens</h2>
+        <p></p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>SKU</th>
+              <th>Itens</th>
+            </tr>
+          </thead>
+          <tbody id="topSkuBody"></tbody>
+        </table>
+      </div>
+      <div id="topSkuActions" class="panel-actions"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Tipo de Item por Andar (Mezanino)</h2>
+        <p></p>
+      </div>
+      <div id="tiposPorMz" class="grid-2"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Itens por Rua do Andar</h2>
+        <p></p>
+      </div>
+      <div id="ruasPorMz" class="grid-2"></div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script type="module" src="assets/js/metricas.js"></script>
+</body>
+</html>
+

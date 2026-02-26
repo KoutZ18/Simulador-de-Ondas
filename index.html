@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Ondas de Picking</title>
+  <link rel="stylesheet" href="assets/css/index.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-main">
+        <h1 class="title-highlight">Simulador de Ondas de Picking</h1>
+        <p class="subtitle">
+        </p>
+      </div>
+      <span class="brand-chip">
+        <img class="brand-logo" src="image/ADO.png" alt="ADO - Analise e Desenvolvimento Operacional" />
+      </span>
+    </header>
+
+    <div class="toolbar">
+      <a class="btn-secondary btn-link" href="progresso.html">Acompanhamento de Separação</a>
+      <a class="btn-secondary btn-link" href="metricas.html">Métricas de SKU</a>
+      <button class="btn-secondary" id="btnImportar">Importar XLS/XLSX</button>
+      <input type="file" id="inputPlanilha" accept=".xls,.xlsx,.csv" style="display:none" />
+    </div>
+    <p class="status-note" id="statusImportacao">Nenhuma planilha importada.</p>
+
+    <div class="workspace">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Entrada Operacional</h2>
+          <p>Preencha os parâmetros por mezanino e simule capacidade.</p>
+        </div>
+        <div class="shift-controls" id="shiftControls">
+          <label class="shift-option">
+            <input class="shift-check" type="checkbox" data-shift="1" checked />
+            1º turno (06:00-14:20)
+          </label>
+          <label class="shift-option">
+            <input class="shift-check" type="checkbox" data-shift="2" />
+            2º turno (14:00-22:20)
+          </label>
+          <label class="shift-option">
+            <input class="shift-check" type="checkbox" data-shift="3" />
+            3º turno (20:00-06:00)
+          </label>
+        </div>
+        <p class="shift-meta" id="shiftMeta">Selecione o turno e importe o relatório para calcular horas planejadas.</p>
+        <div class="table-wrap" id="painelEntrada"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Resultados por Mezanino</h2>
+          <p>Visão consolidada de demanda e necessidade de equipe.</p>
+        </div>
+        <div id="painelResultado" class="result-grid"></div>
+      </section>
+    </div>
+
+    <div class="global-summary">
+      <div class="panel-header">
+        <h2 id="resumoTitulo">Resumo Geral</h2>
+      </div>
+      <div id="resumoGeral"></div>
+
+      <div class="real-summary">
+        <div class="panel-header">
+          <h2>Resumo Real (Tempo da Onda)</h2>
+          <p>Projete o tempo de término com atletas realmente disponíveis.</p>
+        </div>
+        <div class="real-inputs">
+          <label class="field">
+            Atletas disponíveis
+            <input id="atletasReais" type="text" inputmode="decimal" value="1" />
+          </label>
+        </div>
+        <div id="resumoRealResultado"></div>
+      </div>
+
+      <p class="note">
+      </p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script type="module" src="assets/js/index.js"></script>
+</body>
+</html>
+
